@@ -1,27 +1,26 @@
 import { NextResponse } from "next/server"
-import { readdir } from "fs/promises"
-import { join } from "path"
+import { supabase } from "@/lib/supabase"
 
 export async function GET() {
   try {
-    const publicDir = join(process.cwd(), "public")
-    
-    // Get all menu images
-    const files = await readdir(publicDir)
-    const menuImages = files
-      .filter(file => file.startsWith("menu_") && (file.endsWith(".jpg") || file.endsWith(".jpeg") || file.endsWith(".png") || file.endsWith(".webp")))
-      .map(file => {
-        const menuId = file.replace("menu_", "").split(".")[0]
-        return {
-          id: menuId,
-          filename: file,
-          path: `/${file}`
-        }
-      })
-      .reduce((acc, img) => {
-        acc[img.id] = img.path
-        return acc
-      }, {} as {[key: string]: string})
+    const { data, error } = await supabase
+      .from('paradise_db')
+      .select('*')
+      .order('updated_at', { ascending: false })
+
+    if (error) {
+      console.error("Supabase error:", error)
+      return NextResponse.json(
+        { error: "Lỗi khi lấy dữ liệu từ database" },
+        { status: 500 }
+      )
+    }
+
+    // Convert array to object with menu_id as keys
+    const menuImages = data.reduce((acc: Record<string, string>, item) => {
+      acc[item.menu_id] = item.image_url
+      return acc
+    }, {})
 
     return NextResponse.json({
       success: true,

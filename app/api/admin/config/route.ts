@@ -1,27 +1,26 @@
 import { NextResponse } from "next/server"
-import { readFile } from "fs/promises"
-import { join } from "path"
-import { existsSync } from "fs"
+import { supabase } from "@/lib/supabase"
 
 export async function GET() {
   try {
-    const configPath = join(process.cwd(), "public", "menu-config.json")
-    
-    if (!existsSync(configPath)) {
-      // Return default config if file doesn't exist
-      return NextResponse.json({
-        success: true,
-        config: {
-          breakfast: "/menu2.jpg",
-          lunch: "/menu4.jpg", 
-          dinner: "/menu1.jpg",
-          drinks: "/menu3.jpg"
-        }
-      })
+    const { data, error } = await supabase
+      .from('paradise_db')
+      .select('*')
+      .order('updated_at', { ascending: false })
+
+    if (error) {
+      console.error("Supabase error:", error)
+      return NextResponse.json(
+        { error: "Lỗi khi lấy dữ liệu từ database" },
+        { status: 500 }
+      )
     }
 
-    const configData = await readFile(configPath, 'utf-8')
-    const config = JSON.parse(configData)
+    // Convert array to object with menu_id as keys
+    const config = data.reduce((acc: Record<string, string>, item) => {
+      acc[item.menu_id] = item.image_url
+      return acc
+    }, {})
 
     return NextResponse.json({
       success: true,

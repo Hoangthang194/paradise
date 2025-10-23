@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
-import { writeFile, mkdir, readFile } from "fs/promises"
-import { join } from "path"
-import { existsSync } from "fs"
+import cloudinary from "@/config/cloudinary"
+import { supabase } from "@/lib/supabase"
 
 export async function POST(request: NextRequest) {
   try {
@@ -31,56 +30,41 @@ export async function POST(request: NextRequest) {
     const bytes = await file.arrayBuffer()
     const buffer = Buffer.from(bytes)
 
-    // Create filename based on menuId
-    const fileExtension = file.name.split('.').pop()
-    const filename = `menu_${menuId}.${fileExtension}`
-    const filepath = join(process.cwd(), "public", filename)
-
-    // Ensure public directory exists
-    const publicDir = join(process.cwd(), "public")
-    if (!existsSync(publicDir)) {
-      await mkdir(publicDir, { recursive: true })
-    }
-
-    // Write file
-    await writeFile(filepath, buffer)
-
-    // Update menu-config.json
-    const configPath = join(process.cwd(), "public", "menu-config.json")
-    let config = {}
-    
-    try {
-      if (existsSync(configPath)) {
-        const configData = await readFile(configPath, 'utf-8')
-        config = JSON.parse(configData)
-      } else {
-        // If config file doesn't exist, create default
-        config = {
-          breakfast: "/menu2.jpg",
-          lunch: "/menu4.jpg", 
-          dinner: "/menu1.jpg",
-          drinks: "/menu3.jpg"
+    // Upload to Cloudinary
+    const uploadResponse = await new Promise((resolve, reject) => {
+      const uploadStream = cloudinary.uploader.upload_stream(
+        {
+          folder: "paradise-menu",
+          public_id: `menu_${menuId}`,
+        },
+        (error, result) => {
+          if (error) reject(error)
+          resolve(result)
         }
-      }
-    } catch (error) {
-      // If config file doesn't exist, create default
-      config = {
-        breakfast: "/menu2.jpg",
-        lunch: "/menu4.jpg", 
-        dinner: "/menu1.jpg",
-        drinks: "/menu3.jpg"
-      }
+      )
+      uploadStream.end(buffer)
+    })
+
+    // Update menu URL in Supabase
+    const { error: upsertError } = await supabase
+      .from('paradise_db')
+      .upsert({
+        menu_id: menuId,
+        image_url: (uploadResponse as any).secure_url,
+        updated_at: new Date().toISOString()
+      })
+
+    if (upsertError) {
+      console.error("Supabase error:", upsertError)
+      return NextResponse.json(
+        { error: "Lỗi khi cập nhật database" },
+        { status: 500 }
+      )
     }
-
-    // Update the specific menu image path
-    (config as any)[menuId] = `/${filename}`
-
-    // Write updated config
-    await writeFile(configPath, JSON.stringify(config, null, 2))
 
     return NextResponse.json({
       success: true,
-      imagePath: `/${filename}`,
+      imageUrl: (uploadResponse as any).secure_url,
       message: "Upload thành công"
     })
 

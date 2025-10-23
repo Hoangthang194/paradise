@@ -76,7 +76,7 @@ export default function AdminDashboard() {
         setMenuImages(prev => 
           prev.map(menu => 
             menu.id === menuId 
-              ? { ...menu, currentImage: result.imagePath, newImage: undefined }
+              ? { ...menu, currentImage: result.imageUrl, newImage: undefined }
               : menu
           )
         )

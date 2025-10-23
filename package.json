@@ -10,9 +10,11 @@
   },
   "dependencies": {
     "@emotion/is-prop-valid": "latest",
+    "@supabase/supabase-js": "^2.76.1",
     "@tailwindcss/postcss": "^4.1.15",
     "@vercel/analytics": "latest",
     "class-variance-authority": "^0.7.1",
+    "cloudinary": "^2.8.0",
     "clsx": "^2.1.1",
     "framer-motion": "latest",
     "gsap": "latest",
