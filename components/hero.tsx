@@ -121,8 +121,9 @@ export default function Hero() {
           moments
         </motion.p>
 
-        <motion.button
-          className="hero-button px-8 py-4 bg-primary text-primary-foreground rounded-full font-pacifico text-lg hover:bg-primary/90 transition-all card-shadow-lg glow-primary"
+        <motion.a
+          href="tel:0946188848"
+          className="hero-button px-8 py-4 bg-primary text-primary-foreground rounded-full font-pacifico text-lg hover:bg-primary/90 transition-all card-shadow-lg glow-primary inline-block"
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.95 }}
           initial={{ opacity: 0, scale: 0.8 }}
@@ -130,7 +131,7 @@ export default function Hero() {
           transition={{ duration: 1, delay: 0.8 }}
         >
           Book a Table
-        </motion.button>
+        </motion.a>
       </div>
 
       {/* Scroll Indicator */}
