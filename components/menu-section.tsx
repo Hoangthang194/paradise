@@ -2,10 +2,29 @@
 
 import { motion } from "framer-motion"
 import { useInView } from "react-intersection-observer"
+import { useState, useEffect } from "react"
 import MenuCard from "./menu-card"
 
 export default function MenuSection() {
   const { ref, inView } = useInView({ threshold: 0.2, triggerOnce: true })
+  const [menuImages, setMenuImages] = useState<{[key: string]: string}>({})
+
+  // Load admin images from config file
+  useEffect(() => {
+    const loadMenuConfig = async () => {
+      try {
+        const response = await fetch('/api/admin/config')
+        if (response.ok) {
+          const data = await response.json()
+          setMenuImages(data.config)
+        }
+      } catch (error) {
+        console.log('No config found, using fallback images')
+      }
+    }
+    
+    loadMenuConfig()
+  }, [])
 
   const menus = [
     {
@@ -14,7 +33,8 @@ export default function MenuSection() {
       subtitle: "Paradise Breakfast",
       description:
         "Start your day with our signature breakfast featuring fresh ingredients and traditional Vietnamese flavors.",
-      image: "/menu2.jpg",
+      image: menuImages.breakfast || "/menu2.jpg", // Admin image or fallback
+      fallbackImage: "/menu2.jpg", // Fallback to original
       items: ["Paradise Breakfast", "Spaghetti Bolognese", "Mushroom Pasta", "Bacon Creamy Pasta"],
       color: "from-orange-400 to-yellow-300",
     },
@@ -23,7 +43,8 @@ export default function MenuSection() {
       title: "Lunch",
       subtitle: "Fresh & Delicious",
       description: "Midday dining with our selection of fresh pasta, seafood, and Vietnamese specialties.",
-      image: "/menu4.jpg",
+      image: menuImages.lunch || "/menu4.jpg", // Admin image or fallback
+      fallbackImage: "/menu4.jpg", // Fallback to original
       items: ["Spaghetti Bolognese", "Mushroom Pasta", "Basil Pesto Seafood Pasta", "Bacon Creamy Pasta"],
       color: "from-teal-400 to-green-400",
     },
@@ -33,7 +54,8 @@ export default function MenuSection() {
       subtitle: "Premium Selection",
       description:
         "Evening elegance with our finest dishes including grilled meats, fresh seafood, and signature creations.",
-      image: "/menu1.jpg",
+      image: menuImages.dinner || "/menu1.jpg", // Admin image or fallback
+      fallbackImage: "/menu1.jpg", // Fallback to original
       items: ["Paradise Fries", "Paradise Aubergine", "Fish and Chip", "Crispy Prawn"],
       color: "from-orange-500 to-red-400",
     },
@@ -43,7 +65,8 @@ export default function MenuSection() {
       subtitle: "Craft Cocktails & More",
       description:
         "Signature cocktails, premium beers, fresh juices, and specialty beverages crafted by our expert mixologists.",
-      image: "/menu3.jpg",
+      image: menuImages.drinks || "/menu3.jpg", // Admin image or fallback
+      fallbackImage: "/menu3.jpg", // Fallback to original
       items: ["Signature Cocktails", "Fresh Draft Beer", "Premium Spirits", "Fresh Juices"],
       color: "from-blue-400 to-teal-400",
     },

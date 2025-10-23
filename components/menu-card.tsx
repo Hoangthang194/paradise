@@ -9,6 +9,7 @@ interface MenuItem {
   subtitle: string
   description: string
   image: string
+  fallbackImage?: string
   items: string[]
   color: string
 }
@@ -21,11 +22,20 @@ export default function MenuCard({ menu }: MenuCardProps) {
   const [isHovered, setIsHovered] = useState(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isMounted, setIsMounted] = useState(false)
+  const [imageError, setImageError] = useState(false)
 
   // Fix hydration mismatch
   useEffect(() => {
     setIsMounted(true)
   }, [])
+
+  // Get the correct image source
+  const getImageSrc = () => {
+    if (imageError && menu.fallbackImage) {
+      return menu.fallbackImage
+    }
+    return menu.image || "/18.webp"
+  }
 
   // Prevent body scroll when modal is open
   
@@ -43,9 +53,11 @@ export default function MenuCard({ menu }: MenuCardProps) {
       <div className="relative  rounded-2xl overflow-hidden card-shadow-lg hover:card-shadow-lg transition-all">
         {/* Background Image */}
         <img
-          src={menu.image || "/18.webp"}
+          src={getImageSrc()}
           alt={menu.title}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+          onError={() => setImageError(true)}
+          onLoad={() => setImageError(false)}
         />
 
         {/* Overlay */}
@@ -121,9 +133,11 @@ export default function MenuCard({ menu }: MenuCardProps) {
               {/* Modal Content */}
               <div className="bg-white rounded-2xl overflow-hidden shadow-2xl">
                 <img
-                  src={menu.image || "/18.webp"}
+                  src={getImageSrc()}
                   alt={menu.title}
                   className="w-full h-auto max-h-[80vh] object-contain"
+                  onError={() => setImageError(true)}
+                  onLoad={() => setImageError(false)}
                 />
               </div>
             </motion.div>
