@@ -1,8 +1,11 @@
 "use client"
 import { motion } from "framer-motion"
+import { data } from "framer-motion/client"
 import { useInView } from "react-intersection-observer"
-
-export default function Contact() {
+interface Props {
+  data: { id: number; phone_number: string; address: string } | null
+}
+export default function Contact({ data }: Props) {
   const { ref, inView } = useInView({ threshold: 0.3, triggerOnce: true })
 
   const containerVariants = {
@@ -74,7 +77,7 @@ export default function Contact() {
                 </svg>
               </div>
               <h3 className="font-pacifico font-bold text-foreground text-lg mb-2">Location</h3>
-              <p className="text-foreground/60 font-poppins">270 Vo Nguyen Giap, Danang, Vietnam</p>
+              <p className="text-foreground/60 font-poppins">{data?.address}</p>
             </motion.div>
 
             {/* Phone */}
@@ -93,7 +96,7 @@ export default function Contact() {
                 </svg>
               </div>
               <h3 className="font-pacifico font-bold text-foreground text-lg mb-2">Phone</h3>
-              <p className="text-foreground/60 font-poppins">+84 94 618 88 48</p>
+              <p className="text-foreground/60 font-poppins">{data?.phone_number}</p>
             </motion.div>
 
             {/* Hours */}
@@ -124,13 +127,13 @@ export default function Contact() {
             className="flex flex-col md:flex-row gap-6 mt-12 justify-center"
           >
             <motion.a
-              href="tel:+84946188848"
+              href={`tel:${data?.phone_number}`}
               className="px-8 py-4 bg-primary text-primary-foreground rounded-full font-pacifico font-semibold hover:bg-primary/90 transition-all text-center card-shadow-lg glow-primary"
               variants={itemVariants}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              Call to Book: +84 94 618 88 48
+              Call to Book: {data?.phone_number}
             </motion.a>
             <motion.a
               href="https://www.google.com/maps/search/Paradise+Beach+Bar+Cinema+Danang/@16.0544,108.2022,15z"

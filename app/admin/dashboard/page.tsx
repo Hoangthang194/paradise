@@ -12,6 +12,12 @@ interface MenuImage {
   newImage?: string
 }
 
+interface UpdateInfoProps {
+  id: number; 
+  phoneNumber: string;
+  address: string;
+}
+
 export default function AdminDashboard() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
@@ -22,27 +28,47 @@ export default function AdminDashboard() {
     { id: "drinks", title: "Drinks", currentImage: "/menu3.jpg" },
   ])
 
+  const [phoneNumber, setPhoneNumber] = useState(""); 
+  const [address, setAddress] = useState(""); 
+  const [id, setId] = useState<number | null>(null); // id cũng lưu vào state
+
+
   // Load current config on component mount
   useEffect(() => {
-    const loadConfig = async () => {
-      try {
-        const response = await fetch('/api/admin/config')
-        if (response.ok) {
-          const data = await response.json()
-          setMenuImages(prev => 
-            prev.map(menu => ({
-              ...menu,
-              currentImage: data.config[menu.id] || menu.currentImage
-            }))
-          )
-        }
-      } catch (error) {
-        console.log('No config found, using default images')
+  const load = async () => {
+    try {
+      // Load config
+      const configRes = await fetch('/api/admin/config');
+      if (configRes.ok) {
+        const configData = await configRes.json();
+        setMenuImages(prev => 
+          prev.map(menu => ({
+            ...menu,
+            currentImage: configData.config[menu.id] || menu.currentImage
+          }))
+        );
       }
+
+      // Load data phone/address
+      const infoRes = await fetch("/api/admin/change-info");
+      if (!infoRes.ok) throw new Error("Không thể load dữ liệu");
+
+      const result = await infoRes.json();
+      console.log("Loaded info data:", result);
+      const item = result.data?.[0];
+      if (item) {
+        setPhoneNumber(item.phone_number || "");
+        setAddress(item.address || "");
+        setId(item.id || null);
+      }
+    } catch (err) {
+      console.error(err);
     }
-    
-    loadConfig()
-  }, [])
+  };
+
+  load();
+}, []);
+
   const [uploading, setUploading] = useState<string | null>(null)
   const [message, setMessage] = useState("")
   const router = useRouter()
@@ -88,6 +114,28 @@ export default function AdminDashboard() {
       setMessage("❌ Lỗi khi upload ảnh")
     } finally {
       setUploading(null)
+    }
+  }
+
+  const handleUpdateInfo = async (id: number | null, phoneNumber: string, address: string) => {
+    setMessage("")
+    try {
+      const formData = new FormData()
+      formData.append("id", id?.toString() || "")
+      formData.append("phoneNumber", phoneNumber)
+      formData.append("address", address)
+      const response = await fetch("/api/admin/change-info", {
+        method: "POST",
+        body: formData,
+      })
+      if (response.ok) {
+        const result = await response.json()
+        setMessage(`✅ Đã cập nhật thông tin cho ${result.data?.name}`)
+      } else {
+        setMessage("❌ Lỗi khi cập nhật thông tin")
+      }
+    } catch (error) {
+      setMessage("❌ Lỗi khi cập nhật thông tin")
     }
   }
 
@@ -144,6 +192,36 @@ export default function AdminDashboard() {
             <p className="font-poppins">{message}</p>
           </motion.div>
         )}
+
+        <div className="mb-8">
+            <h2 className="text-2xl font-pacifico text-primary mb-4">Cập nhật thông tin</h2>
+
+            <div className="bg-white rounded-xl shadow-lg p-6 mx-auto flex flex-wrap items-center gap-4">
+              <input
+                type="text"
+                placeholder="Số điện thoại"
+                value={phoneNumber}
+                onChange={(e) => setPhoneNumber(e.target.value)}
+                className="border border-gray-300 rounded-md p-2 flex-1 min-w-[200px]"
+              />
+              <input
+                type="text"
+                placeholder="Địa chỉ"
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                className="border border-gray-300 rounded-md p-2 flex-1 min-w-[200px]"
+              />
+              <button
+                className="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600"
+                onClick={() => handleUpdateInfo(id, phoneNumber, address)}
+              >
+                Cập nhật
+              </button>
+            </div>
+
+
+          </div>
+
 
         {/* Menu Images Grid */}
         <div className="grid md:grid-cols-2 gap-6">

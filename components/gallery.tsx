@@ -142,7 +142,6 @@ export default function Gallery() {
                   src={item.image || "/17.webp"}
                   alt={item.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  onLoad={() => console.log(`✅ Image loaded: ${item.image}`)}
                   onError={(e) => {
                     console.error(`❌ Failed to load image: ${item.image}`)
                     e.currentTarget.src = "/17.webp"

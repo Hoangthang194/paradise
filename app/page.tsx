@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import Header from "@/components/header"
@@ -13,10 +13,28 @@ import Footer from "@/components/footer"
 
 gsap.registerPlugin(ScrollTrigger)
 
+interface Info {
+  id: number
+  phone_number: string
+  address: string
+}
+
 export default function Home() {
   const containerRef = useRef<HTMLDivElement>(null)
-
+  const [infoData, setInfoData] = useState<Info | null>(null)
   useEffect(() => {
+
+    async function fetchInfo() {
+      try {
+        const res = await fetch("/api/admin/change-info")
+        const json = await res.json()
+        if (json.data) setInfoData(json.data[0])
+      } catch (err) {
+        console.error("Error fetching info:", err)
+      }
+    }
+
+    fetchInfo()
     // Initialize GSAP animations
     const ctx = gsap.context(() => {
       // Animate menu cards on scroll
@@ -55,12 +73,12 @@ export default function Home() {
   return (
     <div ref={containerRef} className="min-h-screen bg-background">
       <Header />
-      <Hero />
+      <Hero data={infoData} />
       <About />
       <MenuSection />
       <Gallery />
-      <Contact />
-      <Footer />
+      <Contact data={infoData}/>
+      <Footer data={infoData}/>
     </div>
   )
 }

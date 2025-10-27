@@ -1,8 +1,11 @@
 "use client"
 
 import { motion } from "framer-motion"
+interface Props {
+  data: { id: number; phone_number: string; address: string } | null
+}
 
-export default function Footer() {
+export default function Footer({ data }: Props) {
   const currentYear = new Date().getFullYear()
 
   return (
@@ -60,9 +63,8 @@ export default function Footer() {
           <div>
             <h4 className="font-pacifico font-bold mb-4">Contact</h4>
             <ul className="space-y-2 font-poppins text-white/80 text-sm">
-              <li>270 Vo Nguyen Giap</li>
-              <li>Danang, Vietnam</li>
-              <li>+84 94 618 88 48</li>
+              <li>{data?.address}</li>
+              <li>{data?.phone_number}</li>
               <li>info@paradisebeach.com</li>
             </ul>
           </div>

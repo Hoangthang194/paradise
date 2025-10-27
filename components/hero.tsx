@@ -3,8 +3,10 @@
 import { motion } from "framer-motion"
 import { useEffect, useRef } from "react"
 import gsap from "gsap"
-
-export default function Hero() {
+interface Props {
+  data: { id: number; phone_number: string; address: string } | null
+}
+export default function Hero({ data }: Props) {
   const heroRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -122,7 +124,7 @@ export default function Hero() {
         </motion.p>
 
         <motion.a
-          href="tel:0946188848"
+          href={`tel:${data?.phone_number}`}
           className="hero-button px-8 py-4 bg-primary text-primary-foreground rounded-full font-pacifico text-lg hover:bg-primary/90 transition-all card-shadow-lg glow-primary inline-block"
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.95 }}
