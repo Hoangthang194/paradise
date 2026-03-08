@@ -37,22 +37,27 @@ export default function Footer({ data }: Props) {
             <h4 className="font-pacifico font-bold mb-4">Quick Links</h4>
             <ul className="space-y-2 font-poppins text-white/80 text-sm">
               <li>
-                <a href="#home" className="hover:text-white transition-colors">
+                <a href="/" className="hover:text-white transition-colors">
                   Home
                 </a>
               </li>
               <li>
-                <a href="#menu" className="hover:text-white transition-colors">
+                <a href="/about" className="hover:text-white transition-colors">
+                  About
+                </a>
+              </li>
+              <li>
+                <a href="/menu" className="hover:text-white transition-colors">
                   Menu
                 </a>
               </li>
               <li>
-                <a href="#gallery" className="hover:text-white transition-colors">
+                <a href="/gallery" className="hover:text-white transition-colors">
                   Gallery
                 </a>
               </li>
               <li>
-                <a href="#contact" className="hover:text-white transition-colors">
+                <a href="/contact" className="hover:text-white transition-colors">
                   Contact
                 </a>
               </li>
