@@ -68,9 +68,9 @@ export default function Footer({ data }: Props) {
           <div>
             <h4 className="font-pacifico font-bold mb-4">Contact</h4>
             <ul className="space-y-2 font-poppins text-white/80 text-sm">
-              <li>{data?.address}</li>
-              <li>{data?.phone_number}</li>
-              <li>info@paradisebeach.com</li>
+              <li>270 Võ Nguyên Giáp, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng 550000</li>
+              <li>0946 188 848</li>
+              <li>hoangtran.tw.2963@gmail.com</li>
             </ul>
           </div>
 
@@ -79,7 +79,7 @@ export default function Footer({ data }: Props) {
             <h4 className="font-pacifico font-bold mb-4">Hours</h4>
             <ul className="space-y-2 font-poppins text-white/80 text-sm">
               <li>Monday - Sunday</li>
-              <li>08:00 AM - Late</li>
+              <li>08:00 AM - 02:00 AM</li>
               <li className="pt-2 text-white">Open Daily</li>
             </ul>
           </div>
@@ -96,15 +96,15 @@ export default function Footer({ data }: Props) {
           transition={{ duration: 0.8, delay: 0.2 }}
           viewport={{ once: true }}
         >
-          <p>&copy; {currentYear} Paradise - My An Sunrise Cinema Bar Lounge. All rights reserved.</p>
+          <p>&copy; {currentYear} Paradise Beach Bar & Cinema Danang. All rights reserved.</p>
           <div className="flex gap-6 mt-4 md:mt-0">
-            <a href="#" className="hover:text-white transition-colors">
+            <a href="/privacy-policy" className="hover:text-white transition-colors">
               Privacy Policy
             </a>
-            <a href="#" className="hover:text-white transition-colors">
+            <a href="/terms-of-service" className="hover:text-white transition-colors">
               Terms of Service
             </a>
-            <a href="#" className="hover:text-white transition-colors">
+            <a href="/sitemap" className="hover:text-white transition-colors">
               Sitemap
             </a>
           </div>

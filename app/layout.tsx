@@ -8,13 +8,13 @@ const pacifico = Pacifico({ weight: "400", subsets: ["latin"], variable: "--font
 const poppins = Poppins({ weight: ["300", "400", "500", "600", "700"], subsets: ["latin"], variable: "--font-poppins" })
 
 export const metadata: Metadata = {
-  title: "Paradise - My An Sunrise Cinema Bar Lounge | Danang Beach Bar",
+  title: "Paradise Beach Bar & Cinema Danang | My An Sunrise Cinema Bar Lounge",
   description:
-    "Experience the ultimate tropical sunset beach bar in Danang. Paradise offers premium cinema, craft cocktails, fresh juices, and stunning sunset views. Book your table today.",
-  keywords: "beach bar Danang, cinema bar, sunset lounge, cocktails, Vietnamese cuisine, entertainment",
+    "Paradise Beach Bar & Cinema Danang offers a premium outdoor cinema experience, craft cocktails, and stunning sunset views at 270 Vo Nguyen Giap. The ultimate tropical beach lounge in Danang.",
+  keywords: "beach bar Danang, outdoor cinema Danang, Paradise Beach Bar, sunset lounge, Danang nightlife",
   openGraph: {
-    title: "Paradise - My An Sunrise Cinema Bar Lounge",
-    description: "Tropical sunset beach bar with cinema and premium dining in Danang",
+    title: "Paradise Beach Bar & Cinema Danang",
+    description: "Tropical sunset beach bar with premium outdoor cinema in Danang",
     type: "website",
     locale: "en_US",
   },
