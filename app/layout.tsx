@@ -41,7 +41,7 @@ export default function RootLayout({
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="canonical" href="https://paradisebeachcinema.com" />
+        <link rel="canonical" href="https://paradise-ruby.vercel.app" />
       </head>
       <body className={`${pacifico.variable} ${poppins.variable} font-poppins antialiased`}>
         {children}
